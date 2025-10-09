@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Calculator</title>
+    <style>
+      body {
+        display: flex;
+        height: 100vh;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator-container">
+      <div class="upper">
+        <input type="text" class="js-input" />
+      </div>
+      <div class="lower">
+        <div class="first">
+          <button
+            class="js-percentage"
+            onclick="
+            toClickValue('%')
+            "
+          >
+            %
+          </button>
+          <button
+            class="js-divide"
+            onclick="
+          toClickValue('/')
+          "
+          >
+            /
+          </button>
+          <button
+            onclick="
+          toClickValue('DEL')
+          "
+          >
+            DEL
+          </button>
+          <button
+            onclick="
+          toClickValue('c')
+          "
+          >
+            C
+          </button>
+        </div>
+        <div class="second">
+          <button
+            onclick="
+          toClickValue(7)
+            "
+          >
+            7
+          </button>
+          <button
+            onclick="
+          toClickValue(8)
+          "
+          >
+            8
+          </button>
+          <button
+            onclick="
+          toClickValue(9)
+          "
+          >
+            9
+          </button>
+          <button
+            class="js-multiply"
+            onclick="
+          toClickValue('*')
+          "
+          >
+            *
+          </button>
+        </div>
+        <div class="third">
+          <button
+            onclick="
+            toClickValue(4)
+            "
+          >
+            4
+          </button>
+          <button
+            onclick="
+          toClickValue(5)
+          "
+          >
+            5
+          </button>
+          <button
+            onclick="
+          toClickValue(6)
+          "
+          >
+            6
+          </button>
+          <button
+            class="js-subtract"
+            onclick="
+          toClickValue('-')
+          "
+          >
+            -
+          </button>
+        </div>
+        <div class="fourth">
+          <button
+            onclick="
+            toClickValue(1)
+            "
+          >
+            1
+          </button>
+          <button
+            onclick="
+          toClickValue(2)
+          "
+          >
+            2
+          </button>
+          <button
+            onclick="
+          toClickValue(3)
+          "
+          >
+            3
+          </button>
+          <button
+            class="js-add"
+            onclick="
+          toClickValue('+')
+          "
+          >
+            +
+          </button>
+        </div>
+        <div class="fifth">
+          <button
+            onclick="
+            toClickValue('.')
+            "
+          >
+            .
+          </button>
+          <button
+            onclick="
+          toClickValue(0)
+          "
+          >
+            0
+          </button>
+          <button
+            class="js-equal-to"
+            onclick="
+          toClickValue('=')
+          "
+          >
+            =
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const add = document.querySelector(".js-add");
+      const subtract = document.querySelector(".js-subtract");
+      const divide = document.querySelector(".js-divide");
+      const multiply = document.querySelector(".js-multiply");
+      const equalTo = document.querySelector(".js-equal-to");
+      const inputElement = document.querySelector(".js-input");
+
+      function toClickValue(val) {
+        if (val === "DEL") {
+          inputElement.value = inputElement.value.toString().slice(0, -1);
+        } else if (val === "c") {
+          inputElement.value = "";
+        } else if (val === "=") {
+          inputElement.value = eval(inputElement.value);
+        } else {
+          inputElement.value += val;
+        }
+      }
+    </script>
+  </body>
+</html>
