@@ -10,18 +10,84 @@
         height: 100vh;
         align-items: center;
         justify-content: center;
+        background-color: plum;
+      }
+
+      .calculator-container {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        background-color: white;
+        width: 18rem;
+        align-items: center;
+        padding: 4rem 1.5rem 1.5rem 1.5rem;
+        border-radius: 3rem;
+        box-shadow: 6px 7px 15px rgba(116, 116, 116, 0.3);
+      }
+
+      .upper {
+        width: 100%;
+        height: 4.5rem;
+        padding: 0.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: white;
+        border-radius: 2rem;
+        box-shadow: 6px 7px 15px rgba(116, 116, 116, 0.3);
+      }
+
+      .lower {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .first,
+      .second,
+      .third,
+      .fourth,
+      .fifth {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .button {
+        height: 3.5rem;
+        width: 3.5rem;
+        border-radius: 50%;
+        border: none;
+        box-shadow: 6px 5px 13px rgba(116, 116, 116, 0.3);
+      }
+
+      .equal {
+        width: 47%;
+        border-radius: 3rem;
+        background-color: rgba(229, 142, 180, 0.415);
+      }
+
+      .text-area {
+        width: 100%;
+        height: 100%;
+        border-radius: 2rem;
+        background-color: rgba(40, 255, 191, 0.041);
+        border: none;
+        color: rgb(175, 175, 175);
+        text-align: right;
+        font-size: 2em;
+        padding-right: 1rem;
       }
     </style>
   </head>
   <body>
     <div class="calculator-container">
       <div class="upper">
-        <input type="text" class="js-input" />
+        <input type="text" class="js-input text-area" />
       </div>
       <div class="lower">
         <div class="first">
           <button
-            class="js-percentage"
+            class="button"
             onclick="
             toClickValue('%')
             "
@@ -29,7 +95,7 @@
             %
           </button>
           <button
-            class="js-divide"
+            class="button"
             onclick="
           toClickValue('/')
           "
@@ -37,6 +103,7 @@
             /
           </button>
           <button
+            class="button"
             onclick="
           toClickValue('DEL')
           "
@@ -44,6 +111,7 @@
             DEL
           </button>
           <button
+            class="button"
             onclick="
           toClickValue('c')
           "
@@ -53,6 +121,7 @@
         </div>
         <div class="second">
           <button
+            class="button"
             onclick="
           toClickValue(7)
             "
@@ -60,6 +129,7 @@
             7
           </button>
           <button
+            class="button"
             onclick="
           toClickValue(8)
           "
@@ -67,6 +137,7 @@
             8
           </button>
           <button
+            class="button"
             onclick="
           toClickValue(9)
           "
@@ -74,7 +145,7 @@
             9
           </button>
           <button
-            class="js-multiply"
+            class="button"
             onclick="
           toClickValue('*')
           "
@@ -84,6 +155,7 @@
         </div>
         <div class="third">
           <button
+            class="button"
             onclick="
             toClickValue(4)
             "
@@ -91,6 +163,7 @@
             4
           </button>
           <button
+            class="button"
             onclick="
           toClickValue(5)
           "
@@ -98,6 +171,7 @@
             5
           </button>
           <button
+            class="button"
             onclick="
           toClickValue(6)
           "
@@ -105,7 +179,7 @@
             6
           </button>
           <button
-            class="js-subtract"
+            class="button"
             onclick="
           toClickValue('-')
           "
@@ -115,6 +189,7 @@
         </div>
         <div class="fourth">
           <button
+            class="button"
             onclick="
             toClickValue(1)
             "
@@ -122,6 +197,7 @@
             1
           </button>
           <button
+            class="button"
             onclick="
           toClickValue(2)
           "
@@ -129,6 +205,7 @@
             2
           </button>
           <button
+            class="button"
             onclick="
           toClickValue(3)
           "
@@ -136,7 +213,7 @@
             3
           </button>
           <button
-            class="js-add"
+            class="button"
             onclick="
           toClickValue('+')
           "
@@ -146,6 +223,7 @@
         </div>
         <div class="fifth">
           <button
+            class="button"
             onclick="
             toClickValue('.')
             "
@@ -153,6 +231,7 @@
             .
           </button>
           <button
+            class="button"
             onclick="
           toClickValue(0)
           "
@@ -160,7 +239,7 @@
             0
           </button>
           <button
-            class="js-equal-to"
+            class="button equal"
             onclick="
           toClickValue('=')
           "
@@ -172,13 +251,7 @@
     </div>
 
     <script>
-      const add = document.querySelector(".js-add");
-      const subtract = document.querySelector(".js-subtract");
-      const divide = document.querySelector(".js-divide");
-      const multiply = document.querySelector(".js-multiply");
-      const equalTo = document.querySelector(".js-equal-to");
-      const inputElement = document.querySelector(".js-input");
-
+      let inputElement = document.querySelector(".js-input")
       function toClickValue(val) {
         if (val === "DEL") {
           inputElement.value = inputElement.value.toString().slice(0, -1);
